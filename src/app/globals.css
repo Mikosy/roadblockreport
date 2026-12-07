@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 420px at 50% -120px, rgba(167,243,208,.55), rgba(167,243,208,0) 70%),
+    #F8FAFC;
+}
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(120deg, #054623 0%, #0A7B3E 58%, #10B981 135%);
+  box-shadow: 0 18px 40px -18px rgba(5,70,35,.55);
+}
+.hero::before {
+  content: ""; position: absolute; right: -80px; top: -90px; width: 320px; height: 320px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255,255,255,.18), rgba(255,255,255,0) 68%);
+}
+.hero::after {
+  content: ""; position: absolute; left: 35%; bottom: -140px; width: 300px; height: 300px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(16,185,129,.35), rgba(16,185,129,0) 70%);
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* Cards */
+#roadblock-form section, #view-status > div, #status-result, #view-receipt > div {
+  border-radius: 1.25rem; border-color: #E8ECF1;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 28px -16px rgba(15,23,42,.12);
+  transition: box-shadow .2s ease;
+}
+#roadblock-form section:hover { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 16px 36px -16px rgba(15,23,42,.18); }
+#roadblock-form section h2 + p { margin-left: 2.375rem; }
+
+/* Step badges */
+.step-badge {
+  width: 1.75rem; height: 1.75rem; flex-shrink: 0; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #0A7B3E, #10B981);
+  box-shadow: 0 6px 12px -4px rgba(10,123,62,.5);
+}
+
+/* Inputs */
+#roadblock-form input[type="text"], #roadblock-form input[type="tel"], #roadblock-form select, #roadblock-form textarea,
+#view-status input[type="text"], #view-status input[type="tel"] {
+  background: #F8FAFC; border-color: #E2E8F0; border-radius: .875rem;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+#roadblock-form input::placeholder, #roadblock-form textarea::placeholder,
+#view-status input::placeholder { color: #94A3B8; }
+#roadblock-form input[type="text"]:hover, #roadblock-form input[type="tel"]:hover,
+#roadblock-form select:hover, #roadblock-form textarea:hover { border-color: #CBD5E1; }
+#roadblock-form input[type="text"]:focus, #roadblock-form input[type="tel"]:focus,
+#roadblock-form select:focus, #roadblock-form textarea:focus,
+#view-status input:focus {
+  background: #fff; border-color: #0A7B3E; box-shadow: 0 0 0 4px rgba(16,185,129,.16);
+}
+
+/* Selectable option cards / pills */
+input.peer + div { transition: all .15s ease; }
+label:hover > input.peer:not(:checked) + div { transform: translateY(-1px); }
+input.peer:checked + div { box-shadow: 0 10px 20px -12px rgba(15,23,42,.35); }
+input.peer:focus-visible + div { outline: 2px solid #10B981; outline-offset: 2px; }
+
+/* Tabs (active state is toggled by switchTab) */
+nav button.bg-jrb-600 { background-image: linear-gradient(135deg, #0A7B3E, #10B981); box-shadow: 0 6px 14px -6px rgba(10,123,62,.6); }
+
+/* Primary buttons */
+button[type="submit"] {
+  background-image: linear-gradient(135deg, #0A7B3E, #10B981);
+  box-shadow: 0 12px 24px -12px rgba(10,123,62,.7);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+button[type="submit"]:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 16px 28px -12px rgba(10,123,62,.75); }
+button[type="submit"]:active { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Weapon follow-up: opens only when "Armed" is selected */
+#armed-section .weapon-drop,
+#armed-section .weapon-other {
+  display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; visibility: hidden;
+  transition: grid-template-rows .3s ease, opacity .25s ease, margin-top .3s ease, visibility 0s linear .3s;
+}
+#armed-section .weapon-drop > div,
+#armed-section .weapon-other > div { overflow: hidden; min-height: 0; padding: 4px; margin: -4px; }
+#armed-section:has(input[name="armed_status"][value="armed"]:checked) .weapon-drop,
+#armed-section:has(input[name="weapon_type"][value="other"]:checked) .weapon-other {
+  grid-template-rows: 1fr; opacity: 1; margin-top: .875rem; visibility: visible; transition-delay: 0s;
+}
+
+/* Drop-down: opens as soon as any option is selected, closes again on form reset */
+#actor-section .actor-drop {
+  display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; visibility: hidden;
+  transition: grid-template-rows .3s ease, opacity .25s ease, margin-top .3s ease, visibility 0s linear .3s;
+}
+#actor-section .actor-drop > div { overflow: hidden; min-height: 0; padding: 4px; margin: -4px; }
+#actor-section:has(input[name="roadblock_actor"]:checked) .actor-drop {
+  grid-template-rows: 1fr; opacity: 1; margin-top: 1rem; visibility: visible;
+  transition-delay: 0s;
+}
